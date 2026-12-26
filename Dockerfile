@@ -25,7 +25,8 @@ RUN npm ci --omit=dev --ignore-scripts \
   && npm install --no-save typescript \
   && npm cache clean --force
 
-COPY --from=builder /app/.next ./.next
+# The server rewrites its page and fetch cache here while it runs as "node".
+COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/next.config.ts ./next.config.ts
 
